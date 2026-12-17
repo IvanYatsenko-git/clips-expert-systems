@@ -1,0 +1,16 @@
+(deftemplate father-of (slot father) (slot child))
+(deftemplate mother-of (slot mother) (slot child))
+(deftemplate parents-of (slot child) (multislot parents))
+(deftemplate role (slot person) (slot role))
+(deftemplate gender (slot person) (slot sex))
+
+(deffacts family
+   (father-of (father Tom) (child John))
+   (mother-of (mother Susan) (child John))
+   (parents-of (child John) (parents Tom Susan))
+   (role (person Tom) (role father))
+   (role (person Susan) (role mother))
+   (role (person John) (role son))
+   (gender (person Tom) (sex male))
+   (gender (person Susan) (sex female))
+   (gender (person John) (sex male)))
